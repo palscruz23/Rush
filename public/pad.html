@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phantom Rush Wheel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0420">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
+  html,body{margin:0;height:100%;background:#0b0420;color:#fff;font-family:"Courier New",monospace;overflow:hidden}
+  .screen{position:fixed;inset:0;display:none}
+  .screen.on{display:flex}
+  #join{flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+  h1{margin:0;font-size:34px;color:#ff7a00;text-shadow:3px 3px #5a1a7a;letter-spacing:2px}
+  p{margin:0;color:#c9a8ff;font-size:14px;max-width:320px;line-height:1.4}
+  input{font:bold 34px "Courier New",monospace;text-align:center;text-transform:uppercase;width:190px;padding:10px;border-radius:10px;border:3px solid #ffd54a;background:#16093a;color:#ffd54a;letter-spacing:6px;touch-action:auto;-webkit-user-select:text;user-select:text}
+  button{font:bold 20px "Courier New",monospace;border:0;border-radius:14px;padding:16px 28px;color:#0b0420;background:#ffd54a;box-shadow:0 5px #b8860b}
+  button:active{transform:translateY(4px);box-shadow:0 1px #b8860b}
+  #err{color:#ff6b6b;min-height:18px}
+
+  #drive{flex-direction:row;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .zone{flex:1;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;letter-spacing:3px;margin:10px;border-radius:24px;border:3px solid;opacity:.9}
+  #brake{border-color:#ff4040;color:#ff4040;background:rgba(255,64,64,.12)}
+  #gas{border-color:#58e06a;color:#58e06a;background:rgba(88,224,106,.12);flex:1.3}
+  .zone.down{filter:brightness(1.8);background:rgba(255,255,255,.25)}
+  #left,#right{border-color:#4fc3f7;color:#4fc3f7;background:rgba(79,195,247,.12);font-size:44px}
+  #mid{flex:1.1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;text-align:center}
+  #wheel{width:min(30vh,120px);height:min(30vh,120px);border-radius:50%;border:10px solid #ffd54a;position:relative;transition:transform .05s linear}
+  #wheel::before{content:"";position:absolute;left:50%;top:-10px;width:10px;height:22px;margin-left:-5px;background:#ff7a00}
+  #wheel::after{content:"";position:absolute;left:12%;right:12%;top:50%;height:8px;margin-top:-4px;background:#ffd54a;border-radius:4px}
+  #kmh{font-size:34px;font-weight:bold}
+  #info{font-size:13px;color:#c9a8ff;min-height:32px}
+  .row{display:flex;gap:8px}
+  .small{font-size:13px;padding:8px 12px;border-radius:10px;box-shadow:0 3px #b8860b;background:#c9a8ff;color:#0b0420}
+  #start{font-size:22px;padding:12px 22px}
+  #rotate{display:none;position:fixed;inset:0;background:#0b0420;z-index:9;align-items:center;justify-content:center;text-align:center;font-size:20px;color:#ffd54a;padding:30px}
+  @media (orientation:portrait){#drive.on~#rotate{display:flex}}
+  #spec{position:fixed;inset:0;background:rgba(11,4,32,.9);display:none;align-items:center;justify-content:center;text-align:center;font-size:20px;z-index:5;padding:20px}
+</style>
+</head>
+<body>
+<div id="join" class="screen on">
+  <h1>PHANTOM RUSH</h1>
+  <p>Your phone is the steering wheel. Enter the code on the TV or scan its QR code.</p>
+  <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE">
+  <button id="go">DRIVE</button>
+  <div id="err"></div>
+  <p id="secure"></p>
+</div>
+
+<div id="drive" class="screen">
+  <div id="left" class="zone" style="display:none">&#9664;</div>
+  <div id="right" class="zone" style="display:none">&#9654;</div>
+  <div id="brake" class="zone">BRAKE</div>
+  <div id="mid">
+    <div id="kmh">0 <small style="font-size:14px">KM/H</small></div>
+    <div id="wheel"></div>
+    <div id="info">Connecting...</div>
+    <div class="row">
+      <button id="start" style="display:none">START</button>
+      <button id="recenter" class="small">RECENTER</button>
+      <button id="mode" class="small">TOUCH</button>
+    </div>
+  </div>
+  <div id="gas" class="zone">GAS</div>
+</div>
+<div id="rotate">Turn your phone sideways and hold it like a steering wheel.</div>
+<div id="spec">You are watching.<br>Player 1 is driving.</div>
+
+<script src="pad.js"></script>
+</body>
+</html>
